@@ -359,7 +359,13 @@ def test_08_xtm_get_link_info(xdsl_env, case_type, params, expected_status):
     )
     output = result["output"]
     assert field(output, "status") == expected_status, result
-    assert result["returncode"] == (0 if case_type == "valid" else 1), result
+    locally_invalid = any(not entry.get("name") for entry in params)
+    expected_exit = 0 if case_type == "valid" else 2 if locally_invalid else 1
+    assert result["returncode"] == expected_exit, result
+    if locally_invalid:
+        assert "error: invalid API fields or params" in output, result
+        assert not any(line.startswith("result:") for line in output.splitlines()), result
+        return
     # A transport/protocol failure is not evidence of invalid-instance rejection.
     assert not any(line.startswith("error:") for line in output.splitlines()), result
     replies = [
