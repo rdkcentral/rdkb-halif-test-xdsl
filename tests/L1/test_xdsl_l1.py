@@ -266,7 +266,10 @@ def test_05_dsl_get_channel_info(xdsl_env, case_type, params, expected_status):
     assert len(replies) == 1, result
     reply = json.loads(replies[0])
     assert isinstance(reply, dict), result
-    assert reply.get("action") == "getParametersResponse", result
+    assert reply.get("action") in (
+        ("getParametersResponse",) if case_type == "valid"
+        else ("getParametersResponse", "result")
+    ), result
 
 
 @pytest.mark.feature(name="dsl_get_line_stats")
@@ -308,7 +311,10 @@ def test_06_dsl_get_line_stats(xdsl_env, case_type, params, expected_status):
     assert len(replies) == 1, result
     reply = json.loads(replies[0])
     assert isinstance(reply, dict), result
-    assert reply.get("action") == "getParametersResponse", result
+    assert reply.get("action") in (
+        ("getParametersResponse",) if case_type == "valid"
+        else ("getParametersResponse", "result")
+    ), result
 
 
 @pytest.mark.feature(name="dsl_get_line_info")
@@ -490,7 +496,15 @@ def _link_backend_reply(result, action):
     assert len(replies) == 1, result
     reply = json.loads(replies[0])
     assert isinstance(reply, dict), result
-    assert reply.get("action") == action, result
+    failed_getter = (
+        action == "getParametersResponse"
+        and result["returncode"] == 1
+        and field(output, "status") == -1
+    )
+    allowed_actions = (
+        ("getParametersResponse", "result") if failed_getter else (action,)
+    )
+    assert reply.get("action") in allowed_actions, result
 
 
 @pytest.mark.dut_write

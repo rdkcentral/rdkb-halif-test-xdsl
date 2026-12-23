@@ -24,7 +24,7 @@
     "columns": ["params"],
     "valid": {
       "cases": [
-        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.PTM.Link.1.Status", "notificationType": "onChange"}]}}
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.PTM.Link.1.Status", "notificationType": "onChange"}]}}
       ],
       "expected_status": 0
     },
