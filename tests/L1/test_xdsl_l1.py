@@ -909,13 +909,51 @@ def _exercise_set_parameters(
     assert isinstance(json.loads(replies[0]), dict), result
 
 
+@pytest.mark.feature(name="dsl_get_channel_stats")
+@pytest.mark.profile(
+    section="xdsl_hal_dslGetChannelStats", groups=("valid", "invalid"),
+    inputs={"params": "params"},
+    expected={"expected_status": "expected_status"},
+)
+def test_17_dsl_get_channel_stats(xdsl_env, case_type, params, expected_status):
+    """Read ChannelStats through JSON, not a direct C output-pointer call.
+
+    Channel instance 1 must exist and instance 99 must not exist on the DUT.
+    Require structured backend replies for semantic rejection; empty/missing
+    names are rejected locally. Counter fields await a confirmed BSP schema.
+    """
+    _exercise_link_getter(
+        xdsl_env, case_type, params, expected_status, "xdsl_hal_dslGetChannelStats",
+    )
+
+
+@pytest.mark.feature(name="dsl_get_line_test_params")
+@pytest.mark.profile(
+    section="xdsl_hal_dslGetLineTestParams", groups=("valid", "invalid"),
+    inputs={"params": "params"},
+    expected={"expected_status": "expected_status"},
+)
+def test_18_dsl_get_line_test_params(xdsl_env, case_type, params, expected_status):
+    """Read TestParams through JSON, not a direct C output-pointer call.
+
+    Line 1 TestParams must be supported; line 99 must not exist. The supplied
+    negative line 2 case requires its TestParams path to be unsupported on the
+    selected DUT; line 2 is not universally invalid. Empty/missing names must
+    fail locally, while semantic negatives require structured backend replies.
+    TestParams fields await a confirmed BSP response schema.
+    """
+    _exercise_link_getter(
+        xdsl_env, case_type, params, expected_status, "xdsl_hal_dslGetLineTestParams",
+    )
+
+
 @pytest.mark.dut_write
 @pytest.mark.feature(name="atm_subscribe_status_event")
 @pytest.mark.profile(
     section="atm_hal_subscribeStatusEvent", groups=("valid", "invalid"),
     inputs={"params": "params"}, expected={"expected_status": "expected_status"},
 )
-def test_17_atm_subscribe_status_event(xdsl_env, request, case_type, params, expected_status):
+def test_19_atm_subscribe_status_event(xdsl_env, request, case_type, params, expected_status):
     _exercise_subscription(
         xdsl_env, request, "ATM", case_type, params, expected_status,
         "atm_hal_subscribeStatusEvent",
@@ -928,7 +966,7 @@ def test_17_atm_subscribe_status_event(xdsl_env, request, case_type, params, exp
     section="ptm_hal_subscribeStatusEvent", groups=("valid", "invalid"),
     inputs={"params": "params"}, expected={"expected_status": "expected_status"},
 )
-def test_18_ptm_subscribe_status_event(xdsl_env, request, case_type, params, expected_status):
+def test_20_ptm_subscribe_status_event(xdsl_env, request, case_type, params, expected_status):
     _exercise_subscription(
         xdsl_env, request, "PTM", case_type, params, expected_status,
         "ptm_hal_subscribeStatusEvent",
@@ -991,41 +1029,3 @@ def _exercise_subscription(env, request, technology, case_type, params, expected
         and bool(entry["value"])
         for entry in event["params"]
     ), result
-
-
-@pytest.mark.feature(name="dsl_get_channel_stats")
-@pytest.mark.profile(
-    section="xdsl_hal_dslGetChannelStats", groups=("valid", "invalid"),
-    inputs={"params": "params"},
-    expected={"expected_status": "expected_status"},
-)
-def test_19_dsl_get_channel_stats(xdsl_env, case_type, params, expected_status):
-    """Read ChannelStats through JSON, not a direct C output-pointer call.
-
-    Channel instance 1 must exist and instance 99 must not exist on the DUT.
-    Require structured backend replies for semantic rejection; empty/missing
-    names are rejected locally. Counter fields await a confirmed BSP schema.
-    """
-    _exercise_link_getter(
-        xdsl_env, case_type, params, expected_status, "xdsl_hal_dslGetChannelStats",
-    )
-
-
-@pytest.mark.feature(name="dsl_get_line_test_params")
-@pytest.mark.profile(
-    section="xdsl_hal_dslGetLineTestParams", groups=("valid", "invalid"),
-    inputs={"params": "params"},
-    expected={"expected_status": "expected_status"},
-)
-def test_20_dsl_get_line_test_params(xdsl_env, case_type, params, expected_status):
-    """Read TestParams through JSON, not a direct C output-pointer call.
-
-    Line 1 TestParams must be supported; line 99 must not exist. The supplied
-    negative line 2 case requires its TestParams path to be unsupported on the
-    selected DUT; line 2 is not universally invalid. Empty/missing names must
-    fail locally, while semantic negatives require structured backend replies.
-    TestParams fields await a confirmed BSP response schema.
-    """
-    _exercise_link_getter(
-        xdsl_env, case_type, params, expected_status, "xdsl_hal_dslGetLineTestParams",
-    )

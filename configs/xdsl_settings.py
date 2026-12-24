@@ -14,7 +14,6 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-
 """Root xDSL JSON-only CLI integration.
 
 Backend preparation and L1 link-setter recovery use getParameters to read
@@ -57,6 +56,14 @@ def build_command(component, api, parameters_json=None, *, parameters=None,
         raise ValueError("Unsupported xDSL JSON action")
     if parameters or output_pointer is not None:
         raise ValueError("xDSL requires parameters_json, not flat fields or pointers")
+    # Shared backend preparation invokes the readiness API without a payload.
+    if (
+        parameters_json is None
+        and api == component.options.get("readiness_api")
+        and parameters is None
+        and output_pointer is None
+    ):
+        parameters_json = component.options.get("readiness_parameters_json")
     if not isinstance(parameters_json, str) or not parameters_json or "\0" in parameters_json:
         raise ValueError("xDSL requires nonempty JSON text without literal NUL")
     # Timeout is enforced by the RAFT transport, not an unsupported CLI flag.
@@ -82,3 +89,4 @@ def create_component(controller_root):
         },
     )
     return replace(component, command_builder=build_command)
+
