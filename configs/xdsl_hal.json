@@ -1,0 +1,795 @@
+{
+  "profile_name": "xdsl_basic",
+  "atm_hal_subscribeStatusEvent": {
+    "columns": ["params"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.ATM.Link.1.Status", "notificationType": "onChange"}]}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "", "notificationType": "onChange"}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"name": "Device.ATM.Link.1.Status"}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.ATM.Link.1.Status", "notificationType": "interval"}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": 1, "notificationType": "onChange"}]}},
+        {"Case_ID": 6, "parameters": {"params": []}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "ptm_hal_subscribeStatusEvent": {
+    "columns": ["params"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.PTM.Link.1.Status", "notificationType": "onChange"}]}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "", "notificationType": "onChange"}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"name": "Device.PTM.Link.1.Status"}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.PTM.Link.1.Status", "notificationType": "interval"}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": "Device.PTM.Link.1.Status", "notificationType": true}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.PTM.Link.1.Status", "notificationType": "onChange", "extra": 1}]}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "xtm_hal_setLinkInfoParam": {
+    "columns": ["payload"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"payload": "{'params':[{'name':'Device.PTM.Link.1.Enable','type':'boolean','value':false}]}"}},
+        {"Case_ID": 2, "parameters": {"payload": "{'params':[{'name':'Device.PTM.Link.1.Enable','type':'boolean','value':true}]}"}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"payload": "{'params':[{'name':'Device.PTM.Link.-1.Enable','type':'boolean','value':true}]}"}},
+        {"Case_ID": 2, "parameters": {"payload": "{'params':[{'name':'Device.PTM.Link.99.Enable','type':'boolean','value':true}]}"}},
+        {"Case_ID": 3, "parameters": {"payload": "{'params':[{'name':'Device.PTM.Link.1.Enab','type':'boolean','value':true}]}"}},
+        {"Case_ID": 4, "parameters": {"payload": "{'params':[{'name':'Device.PTM.Link.1.Enab','type':'boolean',}]}"}},
+        {"Case_ID": 5, "parameters": {"payload": "{'params':[{'name':'Device.PTM.Link.1.Enable','type':'string','value':true}]}"}},
+        {"Case_ID": 6, "parameters": {"payload": "{'params':[{'name':'Device.PTM.Link.abc.Enable','type':'boolean','value':true}]}"}},
+        {"Case_ID": 7, "parameters": {"payload": "{'params':[{'name':'Device.PTM.Link.1.InvalidEnable','type':'boolean','value':true}]}"}},
+        {"Case_ID": 8, "parameters": {"payload": "{'params':[{'name':'Device.PTM.Link.1.Enable','type':'boolean','value':2}]}"}},
+        {"Case_ID": 9, "parameters": {"payload": "{'params':[{'type':'boolean','value':true}]}"}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "xtm_hal_getLinkInfoParam": {
+    "columns": ["params"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.PTM.Link.1.Enable"}]}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.PTM.Link.99.Enable"}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.PTM.Link.-1.Enable"}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"name": "Device.PTM.Link.1.Invalidenable"}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": ""}]}},
+        {"Case_ID": 5, "parameters": {"params": [{}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.PTM.Link.abc.Enable"}]}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "xtm_hal_getLinkStats": {
+    "columns": ["params"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.BytesSent"}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.BytesReceived"}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.PacketsSent"}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.PacketsReceived"}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.ErrorsSent"}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.ErrorsReceived"}]}},
+        {"Case_ID": 7, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.UnicastPacketsSent"}]}},
+        {"Case_ID": 8, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.UnicastPacketsReceived"}]}},
+        {"Case_ID": 9, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.DiscardPacketsSent"}]}},
+        {"Case_ID": 10, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.DiscardPacketsReceived"}]}},
+        {"Case_ID": 11, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.MulticastPacketsSent"}]}},
+        {"Case_ID": 12, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.MulticastPacketsReceived"}]}},
+        {"Case_ID": 13, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.BroadcastPacketsSent"}]}},
+        {"Case_ID": 14, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.BroadcastPacketsReceived"}]}},
+        {"Case_ID": 15, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.UnknownProtoPacketsReceived"}]}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.PTM.Link.99.Stats."}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.PTM.Link.-1.Stats."}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"name": "Device.PTM.Link.abc.Stats."}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.PTM.Link.1.InvalidStats."}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": ""}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.PTM.Link.99.Stats."}]}},
+        {"Case_ID": 7, "parameters": {"params": [{"name": "Device.PTM.Link.abc.Stats."}]}},
+        {"Case_ID": 8, "parameters": {"params": [{}]}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "atm_hal_setLinkInfoParam": {
+    "columns": ["payload"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"payload": "{'params':[{'name':'Device.ATM.Link.1.Enable','type':'boolean','value':false}]}"}},
+        {"Case_ID": 2, "parameters": {"payload": "{'params':[{'name':'Device.ATM.Link.1.Enable','type':'boolean','value':true}]}"}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"payload": "{'params':[{'name':'Device.ATM.Link.1.Enable','type':'boolean','value':abc}]}"}},
+        {"Case_ID": 2, "parameters": {"payload": "{'params':[{'name':'Device.ATM.Link.1.Enable','type':'boolean','value':'true'}]}"}},
+        {"Case_ID": 3, "parameters": {"payload": "{'params':[{'name':'Device.ATM.Link.abc.Enable','type':'boolean','value':true}]}"}},
+        {"Case_ID": 4, "parameters": {"payload": "{'params':[{'name':'Device.ATM.Link.-1.Enable','type':'boolean','value':true}]}"}},
+        {"Case_ID": 5, "parameters": {"payload": "{'params':[{'name':'Device.ATM.Link.99.Enable','type':'boolean','value':true}]}"}},
+        {"Case_ID": 6, "parameters": {"payload": "{'params':[{'name':'Device.ATM.Link.1.Enable','value':true}]}"}},
+        {"Case_ID": 7, "parameters": {"payload": "{'params':[{'name':'Device.ATM.Link.1.Enable','type':'boolean',}]}"}},
+        {"Case_ID": 8, "parameters": {"payload": "{'params':[{'type':'boolean','value':false}]}"}},
+        {"Case_ID": 9, "parameters": {"payload": "{'params':[{}]}"}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "atm_hal_getLinkStats": {
+    "columns": ["params"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.BytesSent"}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.BytesReceived"}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.PacketsSent"}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.PacketsReceived"}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.ErrorsSent"}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.ErrorsReceived"}]}},
+        {"Case_ID": 7, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.UnicastPacketsSent"}]}},
+        {"Case_ID": 8, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.UnicastPacketsReceived"}]}},
+        {"Case_ID": 9, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.DiscardPacketsSent"}]}},
+        {"Case_ID": 10, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.DiscardPacketsReceived"}]}},
+        {"Case_ID": 11, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.MulticastPacketsSent"}]}},
+        {"Case_ID": 12, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.MulticastPacketsReceived"}]}},
+        {"Case_ID": 13, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.BroadcastPacketsSent"}]}},
+        {"Case_ID": 14, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.BroadcastPacketsReceived"}]}},
+        {"Case_ID": 15, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.UnknownProtoPacketsReceived"}]}},
+        {"Case_ID": 16, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.TransmittedBlocks"}]}},
+        {"Case_ID": 17, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.ReceivedBlocks"}]}},
+        {"Case_ID": 18, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.CRCErrors"}]}},
+        {"Case_ID": 19, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.HECErrors"}]}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.ATM.Link.99.Stats."}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.ATM.Link.-1.Stats."}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"name": "Device.ATM.Link.abc.Stats."}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.ATM.Link.1.InvalidStats."}]}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "atm_hal_getLinkInfo": {
+    "columns": ["params"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.ATM.Link.1.Enable"}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.ATM.Link.1.Status"}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"name": "Device.ATM.Link.1.Alias"}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.ATM.Link.1.Name"}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": "Device.ATM.Link.1.LinkType"}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.ATM.Link.1.Encapsulation"}]}},
+        {"Case_ID": 7, "parameters": {"params": [{"name": "Device.ATM.Link.1.AAL"}]}},
+        {"Case_ID": 8, "parameters": {"params": [{"name": "Device.ATM.Link.1.AutoConfig"}]}},
+        {"Case_ID": 9, "parameters": {"params": [{"name": "Device.ATM.Link.1.FCSPreserved"}]}},
+        {"Case_ID": 10, "parameters": {"params": [{"name": "Device.ATM.Link.1.DestinationAddress"}]}},
+        {"Case_ID": 11, "parameters": {"params": [{"name": "Device.ATM.Link.1.LastChange"}]}},
+        {"Case_ID": 12, "parameters": {"params": [{"name": "Device.ATM.Link.1.LowerLayers"}]}},
+        {"Case_ID": 13, "parameters": {"params": [{"name": "Device.ATM.Link.1.VCSearchList"}]}},
+        {"Case_ID": 14, "parameters": {"params": [{"name": "Device.ATM.Link.1.QoS.QoSClass"}]}},
+        {"Case_ID": 15, "parameters": {"params": [{"name": "Device.ATM.Link.1.QoS.PeakCellRate"}]}},
+        {"Case_ID": 16, "parameters": {"params": [{"name": "Device.ATM.Link.1.QoS.MaximumBurstSize"}]}},
+        {"Case_ID": 17, "parameters": {"params": [{"name": "Device.ATM.Link.1.QoS.SustainableCellRate"}]}},
+        {"Case_ID": 18, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.BytesSent"}]}},
+        {"Case_ID": 19, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.BytesReceived"}]}},
+        {"Case_ID": 20, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.PacketsSent"}]}},
+        {"Case_ID": 21, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.PacketsReceived"}]}},
+        {"Case_ID": 22, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.ErrorsSent"}]}},
+        {"Case_ID": 23, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.ErrorsReceived"}]}},
+        {"Case_ID": 24, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.UnicastPacketsSent"}]}},
+        {"Case_ID": 25, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.UnicastPacketsReceived"}]}},
+        {"Case_ID": 26, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.DiscardPacketsSent"}]}},
+        {"Case_ID": 27, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.DiscardPacketsReceived"}]}},
+        {"Case_ID": 28, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.MulticastPacketsSent"}]}},
+        {"Case_ID": 29, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.MulticastPacketsReceived"}]}},
+        {"Case_ID": 30, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.BroadcastPacketsSent"}]}},
+        {"Case_ID": 31, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.BroadcastPacketsReceived"}]}},
+        {"Case_ID": 32, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.UnknownProtoPacketsReceived"}]}},
+        {"Case_ID": 33, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.TransmittedBlocks"}]}},
+        {"Case_ID": 34, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.ReceivedBlocks"}]}},
+        {"Case_ID": 35, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.CRCErrors"}]}},
+        {"Case_ID": 36, "parameters": {"params": [{"name": "Device.ATM.Link.1.Stats.HECErrors"}]}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [
+          {"name": "Device.ATM.Link.-1.Status"},
+          {"name": "Device.ATM.Link.-1.Enable"}
+        ]}},
+        {"Case_ID": 2, "parameters": {"params": [
+          {"name": "Device.ATM.Link.99.Status"},
+          {"name": "Device.ATM.Link.99.Enable"}
+        ]}},
+        {"Case_ID": 3, "parameters": {"params": [
+          {"name": "Device.ATM.Link.abc.Status"},
+          {"name": "Device.ATM.Link.abc.Enable"}
+        ]}},
+        {"Case_ID": 4, "parameters": {"params": [
+          {"name": "Device.ATM.Link.1.Status"},
+          {"name": "Device.ATM.Link.1.InvalidEnable"}
+        ]}},
+        {"Case_ID": 5, "parameters": {"params": [
+          {"name": "Device.ATM.Link.1.Status"},
+          {}
+        ]}},
+        {"Case_ID": 6, "parameters": {"params": [
+          {"name": "Device.ATM.Link.1.Status"},
+          {"name": ""}
+        ]}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "xtm_hal_getLinkInfo": {
+    "columns": ["params"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.PTM.Link.1.Enable"}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.PTM.Link.1.Status"}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"name": "Device.PTM.Link.1.Alias"}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.PTM.Link.1.Name"}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": "Device.PTM.Link.1.LastChange"}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.PTM.Link.1.LowerLayers"}]}},
+        {"Case_ID": 7, "parameters": {"params": [{"name": "Device.PTM.Link.1.MACAddress"}]}},
+        {"Case_ID": 8, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.BytesSent"}]}},
+        {"Case_ID": 9, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.BytesReceived"}]}},
+        {"Case_ID": 10, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.PacketsSent"}]}},
+        {"Case_ID": 11, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.PacketsReceived"}]}},
+        {"Case_ID": 12, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.ErrorsSent"}]}},
+        {"Case_ID": 13, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.ErrorsReceived"}]}},
+        {"Case_ID": 14, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.UnicastPacketsSent"}]}},
+        {"Case_ID": 15, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.UnicastPacketsReceived"}]}},
+        {"Case_ID": 16, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.DiscardPacketsSent"}]}},
+        {"Case_ID": 17, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.DiscardPacketsReceived"}]}},
+        {"Case_ID": 18, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.MulticastPacketsSent"}]}},
+        {"Case_ID": 19, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.MulticastPacketsReceived"}]}},
+        {"Case_ID": 20, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.BroadcastPacketsSent"}]}},
+        {"Case_ID": 21, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.BroadcastPacketsReceived"}]}},
+        {"Case_ID": 22, "parameters": {"params": [{"name": "Device.PTM.Link.1.Stats.UnknownProtoPacketsReceived"}]}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [
+          {"name": "Device.PTM.Link.99.Enable"},
+          {"name": "Device.PTM.Link.99.Status"},
+          {"name": "Device.PTM.Link.99.Alias"},
+          {"name": "Device.PTM.Link.99.Name"},
+          {"name": "Device.PTM.Link.99.LastChange"},
+          {"name": "Device.PTM.Link.99.LowerLayers"},
+          {"name": "Device.PTM.Link.99.MACAddress"},
+          {"name": "Device.PTM.Link.99.Stats.BytesSent"},
+          {"name": "Device.PTM.Link.99.Stats.BytesReceived"},
+          {"name": "Device.PTM.Link.99.Stats.PacketsSent"},
+          {"name": "Device.PTM.Link.99.Stats.PacketsReceived"},
+          {"name": "Device.PTM.Link.99.Stats.ErrorsSent"},
+          {"name": "Device.PTM.Link.99.Stats.ErrorsReceived"},
+          {"name": "Device.PTM.Link.99.Stats.UnicastPacketsSent"},
+          {"name": "Device.PTM.Link.99.Stats.UnicastPacketsReceived"},
+          {"name": "Device.PTM.Link.99.Stats.DiscardPacketsSent"},
+          {"name": "Device.PTM.Link.99.Stats.DiscardPacketsReceived"},
+          {"name": "Device.PTM.Link.99.Stats.MulticastPacketsSent"},
+          {"name": "Device.PTM.Link.99.Stats.MulticastPacketsReceived"},
+          {"name": "Device.PTM.Link.99.Stats.BroadcastPacketsSent"},
+          {"name": "Device.PTM.Link.99.Stats.BroadcastPacketsReceived"},
+          {"name": "Device.PTM.Link.99.Stats.UnknownProtoPacketsReceived"}
+        ]}},
+        {"Case_ID": 2, "parameters": {"params": [
+          {"name": "Device.PTM.Link.-1.Enable"},
+          {"name": "Device.PTM.Link.-1.Status"},
+          {"name": "Device.PTM.Link.-1.Alias"},
+          {"name": "Device.PTM.Link.-1.Name"},
+          {"name": "Device.PTM.Link.-1.LastChange"},
+          {"name": "Device.PTM.Link.-1.LowerLayers"},
+          {"name": "Device.PTM.Link.-1.MACAddress"},
+          {"name": "Device.PTM.Link.-1.Stats.BytesSent"},
+          {"name": "Device.PTM.Link.-1.Stats.BytesReceived"},
+          {"name": "Device.PTM.Link.-1.Stats.PacketsSent"},
+          {"name": "Device.PTM.Link.-1.Stats.PacketsReceived"},
+          {"name": "Device.PTM.Link.-1.Stats.ErrorsSent"},
+          {"name": "Device.PTM.Link.-1.Stats.ErrorsReceived"},
+          {"name": "Device.PTM.Link.-1.Stats.UnicastPacketsSent"},
+          {"name": "Device.PTM.Link.-1.Stats.UnicastPacketsReceived"},
+          {"name": "Device.PTM.Link.-1.Stats.DiscardPacketsSent"},
+          {"name": "Device.PTM.Link.-1.Stats.DiscardPacketsReceived"},
+          {"name": "Device.PTM.Link.-1.Stats.MulticastPacketsSent"},
+          {"name": "Device.PTM.Link.-1.Stats.MulticastPacketsReceived"},
+          {"name": "Device.PTM.Link.-1.Stats.BroadcastPacketsSent"},
+          {"name": "Device.PTM.Link.-1.Stats.BroadcastPacketsReceived"},
+          {"name": "Device.PTM.Link.-1.Stats.UnknownProtoPacketsReceived"}
+        ]}},
+        {"Case_ID": 3, "parameters": {"params": [{}]}},
+        {"Case_ID": 4, "parameters": {"params": [
+          {"name": "Device.PTM.Link.abc.Enable"},
+          {"name": "Device.PTM.Link.abc.Status"},
+          {"name": "Device.PTM.Link.abc.Alias"},
+          {"name": "Device.PTM.Link.abc.Name"},
+          {"name": "Device.PTM.Link.abc.LastChange"},
+          {"name": "Device.PTM.Link.abc.LowerLayers"},
+          {"name": "Device.PTM.Link.abc.MACAddress"},
+          {"name": "Device.PTM.Link.abc.Stats.BytesSent"},
+          {"name": "Device.PTM.Link.abc.Stats.BytesReceived"},
+          {"name": "Device.PTM.Link.abc.Stats.PacketsSent"},
+          {"name": "Device.PTM.Link.abc.Stats.PacketsReceived"},
+          {"name": "Device.PTM.Link.abc.Stats.ErrorsSent"},
+          {"name": "Device.PTM.Link.abc.Stats.ErrorsReceived"},
+          {"name": "Device.PTM.Link.abc.Stats.UnicastPacketsSent"},
+          {"name": "Device.PTM.Link.abc.Stats.UnicastPacketsReceived"},
+          {"name": "Device.PTM.Link.abc.Stats.DiscardPacketsSent"},
+          {"name": "Device.PTM.Link.abc.Stats.DiscardPacketsReceived"},
+          {"name": "Device.PTM.Link.abc.Stats.MulticastPacketsSent"},
+          {"name": "Device.PTM.Link.abc.Stats.MulticastPacketsReceived"},
+          {"name": "Device.PTM.Link.abc.Stats.BroadcastPacketsSent"},
+          {"name": "Device.PTM.Link.abc.Stats.BroadcastPacketsReceived"},
+          {"name": "Device.PTM.Link.abc.Stats.UnknownProtoPacketsReceived"}
+        ]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": ""}]}},
+        {"Case_ID": 6, "parameters": {"params": [
+          {"name": "Device.PTM.Link.0.Enable"},
+          {"name": "Device.PTM.Link.0.Status"},
+          {"name": "Device.PTM.Link.0.Alias"},
+          {"name": "Device.PTM.Link.0.Name"},
+          {"name": "Device.PTM.Link.0.LastChange"},
+          {"name": "Device.PTM.Link.0.LowerLayers"},
+          {"name": "Device.PTM.Link.0.MACAddress"},
+          {"name": "Device.PTM.Link.0.Stats.BytesSent"},
+          {"name": "Device.PTM.Link.0.Stats.BytesReceived"},
+          {"name": "Device.PTM.Link.0.Stats.PacketsSent"},
+          {"name": "Device.PTM.Link.0.Stats.PacketsReceived"},
+          {"name": "Device.PTM.Link.0.Stats.ErrorsSent"},
+          {"name": "Device.PTM.Link.0.Stats.ErrorsReceived"},
+          {"name": "Device.PTM.Link.0.Stats.UnicastPacketsSent"},
+          {"name": "Device.PTM.Link.0.Stats.UnicastPacketsReceived"},
+          {"name": "Device.PTM.Link.0.Stats.DiscardPacketsSent"},
+          {"name": "Device.PTM.Link.0.Stats.DiscardPacketsReceived"},
+          {"name": "Device.PTM.Link.0.Stats.MulticastPacketsSent"},
+          {"name": "Device.PTM.Link.0.Stats.MulticastPacketsReceived"},
+          {"name": "Device.PTM.Link.0.Stats.BroadcastPacketsSent"},
+          {"name": "Device.PTM.Link.0.Stats.BroadcastPacketsReceived"},
+          {"name": "Device.PTM.Link.0.Stats.UnknownProtoPacketsReceived"}
+        ]}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "xdsl_hal_dslGetLineEnable": {
+    "columns": ["params"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.Line.1.Enable"}]}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.Line.99.Enable"}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": ""}]}},
+        {"Case_ID": 3, "parameters": {"params": [{}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.DSL.Line.abc.Enable"}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": "Device.DSL.Line.0.Enable"}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.DSL.Line.-1.Enable"}]}},
+        {"Case_ID": 7, "parameters": {"params": [{"name": "Device.DSL.Line.1.Enab"}]}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "xdsl_hal_dslGetLineStandardUsed": {
+    "columns": ["params"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.Line.1.StandardUsed"}]}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.Line.99.StandardUsed"}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": ""}]}},
+        {"Case_ID": 3, "parameters": {"params": [{}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.DSL.Line.0.StandardUsed"}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": "Device.DSL.Line.-1.StandardUsed"}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.DSL.Line.1.StandardUse"}]}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "xdsl_hal_dslSetLineEnable": {
+    "columns": ["params"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.Line.1.Enable", "type": "boolean", "value": true}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.DSL.Line.1.Enable", "type": "boolean", "value": false}]}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.Line.99.Enable", "type": "boolean", "value": true}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.DSL.Line.1.Enable", "type": "boolean"}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"type": "boolean", "value": true}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.DSL.Line.1.Enable", "type": "boolean", "value": "true"}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": "Device.DSL.Line.abc.Enable", "type": "boolean", "value": true}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.DSL.Line.0.Enable", "type": "boolean", "value": true}]}},
+        {"Case_ID": 7, "parameters": {"params": [{"name": "Device.DSL.Line.-1.Enable", "type": "boolean", "value": true}]}},
+        {"Case_ID": 8, "parameters": {"params": [{"name": "Device.DSL.Line.1.Enabl", "type": "boolean", "value": true}]}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "xdsl_hal_dslSetLineEnableDataGathering": {
+    "columns": ["params"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.Line.1.EnableDataGathering", "type": "boolean", "value": true}]}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.Line.1.EnableDataGathering", "type": "boolean", "value": "true"}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.DSL.Line.1.EnableDataGathering", "type": "boolean"}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"type": "boolean", "value": true}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.DSL.Line.99.EnableDataGathering", "type": "boolean", "value": true}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": "Device.DSL.Line.1.EnableDataGathering", "type": "string", "value": "abc"}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.DSL.Line.0.EnableDataGathering", "type": "boolean", "value": "true"}]}},
+        {"Case_ID": 7, "parameters": {"params": [{"name": "Device.DSL.Line.-1.EnableDataGathering", "type": "boolean", "value": "true"}]}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "xdsl_hal_dslGetLineTestParams": {
+    "columns": ["params"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.HLOGGds"}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.HLOGGus"}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.HLOGpsds"}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.HLOGpsus"}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.HLOGMTds"}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.HLOGMTus"}]}},
+        {"Case_ID": 7, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.QLNGds"}]}},
+        {"Case_ID": 8, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.QLNGus"}]}},
+        {"Case_ID": 9, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.QLNpsds"}]}},
+        {"Case_ID": 10, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.QLNpsus"}]}},
+        {"Case_ID": 11, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.QLNMTds"}]}},
+        {"Case_ID": 12, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.QLNMTus"}]}},
+        {"Case_ID": 13, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SNRGds"}]}},
+        {"Case_ID": 14, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SNRGus"}]}},
+        {"Case_ID": 15, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SNRpsds"}]}},
+        {"Case_ID": 16, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SNRpsus"}]}},
+        {"Case_ID": 17, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SNRMTds"}]}},
+        {"Case_ID": 18, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SNRMTus"}]}},
+        {"Case_ID": 19, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.LATNds"}]}},
+        {"Case_ID": 20, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.LATNus"}]}},
+        {"Case_ID": 21, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SATNds"}]}},
+        {"Case_ID": 22, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SATNus"}]}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.Line.99.TestParams."}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.DSL.Line.abc.TestParams."}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"name": ""}]}},
+        {"Case_ID": 4, "parameters": {"params": [{}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": "Device.DSL.Line.-1.TestParams."}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.DSL.Line.2.TestParams."}]}},
+        {"Case_ID": 7, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestPars."}]}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "xdsl_hal_dslGetChannelStats": {
+    "columns": ["params"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.Channel.1.Enable"}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.DSL.Channel.1.LastChange"}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"name": "Device.DSL.Channel.1.LowerLayers"}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.DSL.Channel.1.Alias"}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": "Device.DSL.Channel.1.Name"}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.DSL.Channel.1.Status"}]}},
+        {"Case_ID": 7, "parameters": {"params": [{"name": "Device.DSL.Channel.1.LinkEncapsulationSupported"}]}},
+        {"Case_ID": 8, "parameters": {"params": [{"name": "Device.DSL.Channel.1.LinkEncapsulationUsed"}]}},
+        {"Case_ID": 9, "parameters": {"params": [{"name": "Device.DSL.Channel.1.LPATH"}]}},
+        {"Case_ID": 10, "parameters": {"params": [{"name": "Device.DSL.Channel.1.INTLVDEPTH"}]}},
+        {"Case_ID": 11, "parameters": {"params": [{"name": "Device.DSL.Channel.1.INTLVBLOCK"}]}},
+        {"Case_ID": 12, "parameters": {"params": [{"name": "Device.DSL.Channel.1.ActualInterleavingDelay"}]}},
+        {"Case_ID": 13, "parameters": {"params": [{"name": "Device.DSL.Channel.1.ACTINP"}]}},
+        {"Case_ID": 14, "parameters": {"params": [{"name": "Device.DSL.Channel.1.INPREPORT"}]}},
+        {"Case_ID": 15, "parameters": {"params": [{"name": "Device.DSL.Channel.1.NFEC"}]}},
+        {"Case_ID": 16, "parameters": {"params": [{"name": "Device.DSL.Channel.1.RFEC"}]}},
+        {"Case_ID": 17, "parameters": {"params": [{"name": "Device.DSL.Channel.1.LSYMB"}]}},
+        {"Case_ID": 18, "parameters": {"params": [{"name": "Device.DSL.Channel.1.UpstreamCurrRate"}]}},
+        {"Case_ID": 19, "parameters": {"params": [{"name": "Device.DSL.Channel.1.DownstreamCurrRate"}]}},
+        {"Case_ID": 20, "parameters": {"params": [{"name": "Device.DSL.Channel.1.ACTNDR"}]}},
+        {"Case_ID": 21, "parameters": {"params": [{"name": "Device.DSL.Channel.1.ACTINPREIN"}]}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.Channel.-1.Stats."}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.DSL.Channel.99.Stats."}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"name": "Device.DSL.Channel.abc.Stats."}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.DSL.Channel.1.InvalidStats."}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": ""}]}},
+        {"Case_ID": 6, "parameters": {"params": [{}]}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "xdsl_hal_dslGetChannelInfo": {
+    "columns": ["params"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.Channel.1.Enable"}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.DSL.Channel.1.LastChange"}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"name": "Device.DSL.Channel.1.LowerLayers"}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.DSL.Channel.1.Alias"}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": "Device.DSL.Channel.1.Name"}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.DSL.Channel.1.Status"}]}},
+        {"Case_ID": 7, "parameters": {"params": [{"name": "Device.DSL.Channel.1.LinkEncapsulationSupported"}]}},
+        {"Case_ID": 8, "parameters": {"params": [{"name": "Device.DSL.Channel.1.LinkEncapsulationUsed"}]}},
+        {"Case_ID": 9, "parameters": {"params": [{"name": "Device.DSL.Channel.1.LPATH"}]}},
+        {"Case_ID": 10, "parameters": {"params": [{"name": "Device.DSL.Channel.1.INTLVDEPTH"}]}},
+        {"Case_ID": 11, "parameters": {"params": [{"name": "Device.DSL.Channel.1.INTLVBLOCK"}]}},
+        {"Case_ID": 12, "parameters": {"params": [{"name": "Device.DSL.Channel.1.ActualInterleavingDelay"}]}},
+        {"Case_ID": 13, "parameters": {"params": [{"name": "Device.DSL.Channel.1.ACTINP"}]}},
+        {"Case_ID": 14, "parameters": {"params": [{"name": "Device.DSL.Channel.1.INPREPORT"}]}},
+        {"Case_ID": 15, "parameters": {"params": [{"name": "Device.DSL.Channel.1.NFEC"}]}},
+        {"Case_ID": 16, "parameters": {"params": [{"name": "Device.DSL.Channel.1.RFEC"}]}},
+        {"Case_ID": 17, "parameters": {"params": [{"name": "Device.DSL.Channel.1.LSYMB"}]}},
+        {"Case_ID": 18, "parameters": {"params": [{"name": "Device.DSL.Channel.1.UpstreamCurrRate"}]}},
+        {"Case_ID": 19, "parameters": {"params": [{"name": "Device.DSL.Channel.1.DownstreamCurrRate"}]}},
+        {"Case_ID": 20, "parameters": {"params": [{"name": "Device.DSL.Channel.1.ACTNDR"}]}},
+        {"Case_ID": 21, "parameters": {"params": [{"name": "Device.DSL.Channel.1.ACTINPREIN"}]}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.Channel.99."}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.DSL.Channel.abc."}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"name": "Device.DSL.Channel.-1."}]}},
+        {"Case_ID": 4, "parameters": {"params": [{}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": "Device.DSL.Channel.1.jjdjd"}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.DSL.Channel.0."}]}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "xdsl_hal_dslGetLineStats": {
+    "columns": ["params"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.BytesSent"}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.BytesReceived"}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.PacketsSent"}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.PacketsReceived"}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.ErrorsSent"}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.ErrorsReceived"}]}},
+        {"Case_ID": 7, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.DiscardPacketsSent"}]}},
+        {"Case_ID": 8, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.DiscardPacketsReceived"}]}},
+        {"Case_ID": 9, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.TotalStart"}]}},
+        {"Case_ID": 10, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.ShowtimeStart"}]}},
+        {"Case_ID": 11, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.LastShowtimeStart"}]}},
+        {"Case_ID": 12, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.QuarterHourStart"}]}},
+        {"Case_ID": 13, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.CurrentDayStart"}]}},
+        {"Case_ID": 14, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.Total.ErroredSecs"}]}},
+        {"Case_ID": 15, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.Total.SeverelyErroredSecs"}]}},
+        {"Case_ID": 16, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.Showtime.ErroredSecs"}]}},
+        {"Case_ID": 17, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.Showtime.SeverelyErroredSecs"}]}},
+        {"Case_ID": 18, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.LastShowtime.ErroredSecs"}]}},
+        {"Case_ID": 19, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.LastShowtime.SeverelyErroredSecs"}]}},
+        {"Case_ID": 20, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.CurrentDay.ErroredSecs"}]}},
+        {"Case_ID": 21, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.CurrentDay.SeverelyErroredSecs"}]}},
+        {"Case_ID": 22, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.CurrentDay.X_RDK_LinkRetrain"}]}},
+        {"Case_ID": 23, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.CurrentDay.X_RDK_InitErrors"}]}},
+        {"Case_ID": 24, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.CurrentDay.X_RDK_InitTimeouts"}]}},
+        {"Case_ID": 25, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.CurrentDay.X_RDK_SuccessfulRetrains"}]}},
+        {"Case_ID": 26, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.QuarterHour.ErroredSecs"}]}},
+        {"Case_ID": 27, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.QuarterHour.SeverelyErroredSecs"}]}},
+        {"Case_ID": 28, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.QuarterHour.X_RDK_LinkRetrain"}]}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.Line.-1.Stats."}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.DSL.Line.99.Stats."}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"name": "Device.DSL.Line.abc.Stats."}]}},
+        {"Case_ID": 4, "parameters": {"params": [{}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": ""}]}}
+      ],
+      "expected_status": -1
+    }
+  },
+  "xdsl_hal_dslGetLineInfo": {
+    "columns": ["params"],
+    "valid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.Line.1.Enable"}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": "Device.DSL.Line.1.EnableDataGathering"}]}},
+        {"Case_ID": 3, "parameters": {"params": [{"name": "Device.DSL.Line.1.ulInstanceNumber"}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.DSL.Line.1.LowerLayers"}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": "Device.DSL.Line.1.Alias"}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.DSL.Line.1.Name"}]}},
+        {"Case_ID": 7, "parameters": {"params": [{"name": "Device.DSL.Line.1.LastChange"}]}},
+        {"Case_ID": 8, "parameters": {"params": [{"name": "Device.DSL.Line.1.StandardsSupported"}]}},
+        {"Case_ID": 9, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTSE"}]}},
+        {"Case_ID": 10, "parameters": {"params": [{"name": "Device.DSL.Line.1.AllowedProfiles"}]}},
+        {"Case_ID": 11, "parameters": {"params": [{"name": "Device.DSL.Line.1.StandardUsed"}]}},
+        {"Case_ID": 12, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTSUsed"}]}},
+        {"Case_ID": 13, "parameters": {"params": [{"name": "Device.DSL.Line.1.FirmwareVersion"}]}},
+        {"Case_ID": 14, "parameters": {"params": [{"name": "Device.DSL.Line.1.Status"}]}},
+        {"Case_ID": 15, "parameters": {"params": [{"name": "Device.DSL.Line.1.LinkStatus"}]}},
+        {"Case_ID": 16, "parameters": {"params": [{"name": "Device.DSL.Line.1.Upstream"}]}},
+        {"Case_ID": 17, "parameters": {"params": [{"name": "Device.DSL.Line.1.CurrentProfile"}]}},
+        {"Case_ID": 18, "parameters": {"params": [{"name": "Device.DSL.Line.1.PowerManagementState"}]}},
+        {"Case_ID": 19, "parameters": {"params": [{"name": "Device.DSL.Line.1.UpstreamMaxBitRate"}]}},
+        {"Case_ID": 20, "parameters": {"params": [{"name": "Device.DSL.Line.1.DownstreamMaxBitRate"}]}},
+        {"Case_ID": 21, "parameters": {"params": [{"name": "Device.DSL.Line.1.SuccessFailureCause"}]}},
+        {"Case_ID": 22, "parameters": {"params": [{"name": "Device.DSL.Line.1.UPBOKLER"}]}},
+        {"Case_ID": 23, "parameters": {"params": [{"name": "Device.DSL.Line.1.UPBOKLEPb"}]}},
+        {"Case_ID": 24, "parameters": {"params": [{"name": "Device.DSL.Line.1.UPBOKLERPb"}]}},
+        {"Case_ID": 25, "parameters": {"params": [{"name": "Device.DSL.Line.1.RXTHRSHds"}]}},
+        {"Case_ID": 26, "parameters": {"params": [{"name": "Device.DSL.Line.1.ACTRAMODEds"}]}},
+        {"Case_ID": 27, "parameters": {"params": [{"name": "Device.DSL.Line.1.ACTRAMODEus"}]}},
+        {"Case_ID": 28, "parameters": {"params": [{"name": "Device.DSL.Line.1.ACTINPROCds"}]}},
+        {"Case_ID": 29, "parameters": {"params": [{"name": "Device.DSL.Line.1.ACTINPROCus"}]}},
+        {"Case_ID": 30, "parameters": {"params": [{"name": "Device.DSL.Line.1.SNRMROCds"}]}},
+        {"Case_ID": 31, "parameters": {"params": [{"name": "Device.DSL.Line.1.SNRMROCus"}]}},
+        {"Case_ID": 32, "parameters": {"params": [{"name": "Device.DSL.Line.1.LastStateTransmittedDownstream"}]}},
+        {"Case_ID": 33, "parameters": {"params": [{"name": "Device.DSL.Line.1.LastStateTransmittedUpstream"}]}},
+        {"Case_ID": 34, "parameters": {"params": [{"name": "Device.DSL.Line.1.UPBOKLE"}]}},
+        {"Case_ID": 35, "parameters": {"params": [{"name": "Device.DSL.Line.1.MREFPSDds"}]}},
+        {"Case_ID": 36, "parameters": {"params": [{"name": "Device.DSL.Line.1.MREFPSDus"}]}},
+        {"Case_ID": 37, "parameters": {"params": [{"name": "Device.DSL.Line.1.LIMITMASK"}]}},
+        {"Case_ID": 38, "parameters": {"params": [{"name": "Device.DSL.Line.1.US0MASK"}]}},
+        {"Case_ID": 39, "parameters": {"params": [{"name": "Device.DSL.Line.1.UpstreamAttenuation"}]}},
+        {"Case_ID": 40, "parameters": {"params": [{"name": "Device.DSL.Line.1.UpstreamNoiseMargin"}]}},
+        {"Case_ID": 41, "parameters": {"params": [{"name": "Device.DSL.Line.1.UpstreamPower"}]}},
+        {"Case_ID": 42, "parameters": {"params": [{"name": "Device.DSL.Line.1.LineEncoding"}]}},
+        {"Case_ID": 43, "parameters": {"params": [{"name": "Device.DSL.Line.1.TRELLISds"}]}},
+        {"Case_ID": 44, "parameters": {"params": [{"name": "Device.DSL.Line.1.TRELLISus"}]}},
+        {"Case_ID": 45, "parameters": {"params": [{"name": "Device.DSL.Line.1.ACTSNRMODEds"}]}},
+        {"Case_ID": 46, "parameters": {"params": [{"name": "Device.DSL.Line.1.ACTSNRMODEus"}]}},
+        {"Case_ID": 47, "parameters": {"params": [{"name": "Device.DSL.Line.1.VirtualNoisePSDds"}]}},
+        {"Case_ID": 48, "parameters": {"params": [{"name": "Device.DSL.Line.1.VirtualNoisePSDus"}]}},
+        {"Case_ID": 49, "parameters": {"params": [{"name": "Device.DSL.Line.1.ACTUALCE"}]}},
+        {"Case_ID": 50, "parameters": {"params": [{"name": "Device.DSL.Line.1.LineNumber"}]}},
+        {"Case_ID": 51, "parameters": {"params": [{"name": "Device.DSL.Line.1.SNRMpbus"}]}},
+        {"Case_ID": 52, "parameters": {"params": [{"name": "Device.DSL.Line.1.SNRMpbds"}]}},
+        {"Case_ID": 53, "parameters": {"params": [{"name": "Device.DSL.Line.1.INMIATOds"}]}},
+        {"Case_ID": 54, "parameters": {"params": [{"name": "Device.DSL.Line.1.INMIATSds"}]}},
+        {"Case_ID": 55, "parameters": {"params": [{"name": "Device.DSL.Line.1.INMCCds"}]}},
+        {"Case_ID": 56, "parameters": {"params": [{"name": "Device.DSL.Line.1.INMINPEQMODEds"}]}},
+        {"Case_ID": 57, "parameters": {"params": [{"name": "Device.DSL.Line.1.DownstreamAttenuation"}]}},
+        {"Case_ID": 58, "parameters": {"params": [{"name": "Device.DSL.Line.1.DownstreamNoiseMargin"}]}},
+        {"Case_ID": 59, "parameters": {"params": [{"name": "Device.DSL.Line.1.DownstreamPower"}]}},
+        {"Case_ID": 60, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTURSerial"}]}},
+        {"Case_ID": 61, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTURVersion"}]}},
+        {"Case_ID": 62, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTURVendor"}]}},
+        {"Case_ID": 63, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTURSystemCountry"}]}},
+        {"Case_ID": 64, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTURSystemVendor"}]}},
+        {"Case_ID": 65, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTURVendorSpecific"}]}},
+        {"Case_ID": 66, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTURSystemVendorSpecific"}]}},
+        {"Case_ID": 67, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTURCountry"}]}},
+        {"Case_ID": 68, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTURANSIStd"}]}},
+        {"Case_ID": 69, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTURANSIRev"}]}},
+        {"Case_ID": 70, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTUCVendor"}]}},
+        {"Case_ID": 71, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTUCVersion"}]}},
+        {"Case_ID": 72, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTUCSerial"}]}},
+        {"Case_ID": 73, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTUCSystemVendorId"}]}},
+        {"Case_ID": 74, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTUCVersionNumber"}]}},
+        {"Case_ID": 75, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTUCSerialNumber"}]}},
+        {"Case_ID": 76, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTUCVendorSpecific"}]}},
+        {"Case_ID": 77, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTUCSystemVendor"}]}},
+        {"Case_ID": 78, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTUCSystemVendorSpecific"}]}},
+        {"Case_ID": 79, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTUCCountry"}]}},
+        {"Case_ID": 80, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTUCSystemCountry"}]}},
+        {"Case_ID": 81, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTUCANSIStd"}]}},
+        {"Case_ID": 82, "parameters": {"params": [{"name": "Device.DSL.Line.1.XTUCANSIRev"}]}},
+        {"Case_ID": 83, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.BytesSent"}]}},
+        {"Case_ID": 84, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.BytesReceived"}]}},
+        {"Case_ID": 85, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.PacketsSent"}]}},
+        {"Case_ID": 86, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.PacketsReceived"}]}},
+        {"Case_ID": 87, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.ErrorsSent"}]}},
+        {"Case_ID": 88, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.ErrorsReceived"}]}},
+        {"Case_ID": 89, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.DiscardPacketsSent"}]}},
+        {"Case_ID": 90, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.DiscardPacketsReceived"}]}},
+        {"Case_ID": 91, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.TotalStart"}]}},
+        {"Case_ID": 92, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.ShowtimeStart"}]}},
+        {"Case_ID": 93, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.LastShowtimeStart"}]}},
+        {"Case_ID": 94, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.QuarterHourStart"}]}},
+        {"Case_ID": 95, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.CurrentDayStart"}]}},
+        {"Case_ID": 96, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.Total.ErroredSecs"}]}},
+        {"Case_ID": 97, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.Total.SeverelyErroredSecs"}]}},
+        {"Case_ID": 98, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.Showtime.ErroredSecs"}]}},
+        {"Case_ID": 99, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.Showtime.SeverelyErroredSecs"}]}},
+        {"Case_ID": 100, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.LastShowtime.ErroredSecs"}]}},
+        {"Case_ID": 101, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.LastShowtime.SeverelyErroredSecs"}]}},
+        {"Case_ID": 102, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.CurrentDay.ErroredSecs"}]}},
+        {"Case_ID": 103, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.CurrentDay.SeverelyErroredSecs"}]}},
+        {"Case_ID": 104, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.CurrentDay.X_RDK_LinkRetrain"}]}},
+        {"Case_ID": 105, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.CurrentDay.X_RDK_InitErrors"}]}},
+        {"Case_ID": 106, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.CurrentDay.X_RDK_InitTimeouts"}]}},
+        {"Case_ID": 107, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.CurrentDay.X_RDK_SuccessfulRetrains"}]}},
+        {"Case_ID": 108, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.QuarterHour.ErroredSecs"}]}},
+        {"Case_ID": 109, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.QuarterHour.SeverelyErroredSecs"}]}},
+        {"Case_ID": 110, "parameters": {"params": [{"name": "Device.DSL.Line.1.Stats.QuarterHour.X_RDK_LinkRetrain"}]}},
+        {"Case_ID": 111, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.HLOGGds"}]}},
+        {"Case_ID": 112, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.HLOGGus"}]}},
+        {"Case_ID": 113, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.HLOGpsds"}]}},
+        {"Case_ID": 114, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.HLOGpsus"}]}},
+        {"Case_ID": 115, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.HLOGMTds"}]}},
+        {"Case_ID": 116, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.HLOGMTus"}]}},
+        {"Case_ID": 117, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.QLNGds"}]}},
+        {"Case_ID": 118, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.QLNGus"}]}},
+        {"Case_ID": 119, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.QLNpsds"}]}},
+        {"Case_ID": 120, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.QLNpsus"}]}},
+        {"Case_ID": 121, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.QLNMTds"}]}},
+        {"Case_ID": 122, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.QLNMTus"}]}},
+        {"Case_ID": 123, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SNRGds"}]}},
+        {"Case_ID": 124, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SNRGus"}]}},
+        {"Case_ID": 125, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SNRpsds"}]}},
+        {"Case_ID": 126, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SNRpsus"}]}},
+        {"Case_ID": 127, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SNRMTds"}]}},
+        {"Case_ID": 128, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SNRMTus"}]}},
+        {"Case_ID": 129, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.LATNds"}]}},
+        {"Case_ID": 130, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.LATNus"}]}},
+        {"Case_ID": 131, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SATNds"}]}},
+        {"Case_ID": 132, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SATNus"}]}},
+        {"Case_ID": 133, "parameters": {"params": [{"name": "Device.DSL.Line.1."}]}}
+      ],
+      "expected_status": 0
+    },
+    "invalid": {
+      "cases": [
+        {"Case_ID": 1, "parameters": {"params": [{"name": "Device.DSL.Line.99."}]}},
+        {"Case_ID": 2, "parameters": {"params": [{"name": ""}]}},
+        {"Case_ID": 3, "parameters": {"params": [{}]}},
+        {"Case_ID": 4, "parameters": {"params": [{"name": "Device.DSL.Line.abc."}]}},
+        {"Case_ID": 5, "parameters": {"params": [{"name": "Device.DSL.Line.0."}]}},
+        {"Case_ID": 6, "parameters": {"params": [{"name": "Device.DSL.Line.-1."}]}},
+        {"Case_ID": 7, "parameters": {"params": [{"name": "Device.DSL.InvalidLine.1."}]}}
+      ],
+      "expected_status": -1
+    }
+  }
+}
