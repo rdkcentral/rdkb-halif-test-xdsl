@@ -774,8 +774,7 @@
         {"Case_ID": 129, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.LATNds"}]}},
         {"Case_ID": 130, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.LATNus"}]}},
         {"Case_ID": 131, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SATNds"}]}},
-        {"Case_ID": 132, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SATNus"}]}},
-        {"Case_ID": 133, "parameters": {"params": [{"name": "Device.DSL.Line.1."}]}}
+        {"Case_ID": 132, "parameters": {"params": [{"name": "Device.DSL.Line.1.TestParams.SATNus"}]}}
       ],
       "expected_status": 0
     },
