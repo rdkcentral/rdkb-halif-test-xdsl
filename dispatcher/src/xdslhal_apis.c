@@ -400,6 +400,7 @@ static int subscribe_event(json_object *args, char *out, size_t cap)
                  (double)(now.tv_nsec - start.tv_nsec) / 1e9 < seconds);
     }
     lock_event();
+    received = event_received;
     event_active = 0;
     unlock_event();
     cleanup = xdslhal_shutdown();
