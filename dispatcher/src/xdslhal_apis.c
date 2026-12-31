@@ -22,6 +22,7 @@
 #include <json_hal_client.h>
 #include <limits.h>
 #include <stdatomic.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -102,13 +103,15 @@ failure:
     return 0;
 }
 
+enum { MAX_REQUEST_PARAMS = 64 };
+
 /* Validate the full batch before contacting the backend. */
 static int valid_params(json_object *params, int is_get)
 {
     size_t i, count;
     if (!json_object_is_type(params, json_type_array)) return 0;
     count = json_object_array_length(params);
-    if (!count || count > 64) return 0;
+    if (!count || count > MAX_REQUEST_PARAMS) return 0;
     for (i = 0; i < count; ++i) {
         json_object *p = json_object_array_get_idx(params, i), *value;
         const char *name, *type;
@@ -145,6 +148,140 @@ static int valid_params(json_object *params, int is_get)
         } else return 0;
     }
     return 1;
+}
+
+enum get_reply_status {
+    GET_STATUS_ABSENT,
+    GET_STATUS_SUCCESS,
+    GET_STATUS_REJECTED,
+    GET_STATUS_INVALID
+};
+
+static enum get_reply_status read_get_reply_status(json_object *reply)
+{
+    json_object *result;
+    const char *status;
+
+    if (!json_object_object_get_ex(reply, "Result", &result))
+        return GET_STATUS_ABSENT;
+
+    if (!string_field(result, "Status", &status))
+        return GET_STATUS_INVALID;
+
+    if (strcmp(status, "Success") == 0)
+        return GET_STATUS_SUCCESS;
+
+    if (strcmp(status, "Failed") == 0 ||
+        strcmp(status, "Not Supported") == 0)
+        return GET_STATUS_REJECTED;
+
+    return GET_STATUS_INVALID;
+}
+
+static int valid_get_value(json_object *entry)
+{
+    const char *type, *text;
+    json_object *value;
+    int64_t number;
+
+    if (!string_field(entry, "type", &type) ||
+        !json_object_object_get_ex(entry, "value", &value))
+        return 0;
+
+    if (strcmp(type, "boolean") == 0)
+        return json_object_is_type(value, json_type_boolean);
+
+    if (strcmp(type, "string") == 0 ||
+        strcmp(type, "hexBinary") == 0 ||
+        strcmp(type, "base64") == 0)
+        return string_field(entry, "value", &text);
+
+    if (!json_object_is_type(value, json_type_int))
+        return 0;
+
+    number = json_object_get_int64(value);
+
+    if (strcmp(type, "int") == 0)
+        return number >= INT32_MIN && number <= INT32_MAX;
+
+    if (strcmp(type, "unsignedInt") == 0)
+        return number >= 0 && (uint64_t)number <= UINT32_MAX;
+
+    if (strcmp(type, "long") == 0)
+        return number < 0 || json_object_get_uint64(value) <= INT64_MAX;
+
+    if (strcmp(type, "unsignedLong") == 0)
+        return number >= 0;
+
+    return 0;
+}
+
+static int valid_get_reply(json_object *reply, json_object *requested)
+{
+    json_object *returned, *seen, *ignored;
+    unsigned char covered[MAX_REQUEST_PARAMS] = {0};
+    size_t request_count = json_object_array_length(requested);
+    size_t response_count, i, j;
+    int valid = 0;
+
+    if (request_count == 0 || request_count > MAX_REQUEST_PARAMS ||
+        !json_object_object_get_ex(reply, "params", &returned) ||
+        !json_object_is_type(returned, json_type_array))
+        return 0;
+
+    response_count = json_object_array_length(returned);
+    if (response_count == 0)
+        return 0;
+
+    seen = json_object_new_object();
+    if (!seen)
+        return 0;
+
+    for (i = 0; i < response_count; ++i) {
+        json_object *entry = json_object_array_get_idx(returned, i);
+        const char *name;
+        int matched = 0;
+
+        if (!string_field(entry, "name", &name) || !*name ||
+            !valid_get_value(entry) ||
+            json_object_object_get_ex(seen, name, &ignored) ||
+            json_object_object_add(seen, name, NULL) < 0)
+            goto done;
+
+        for (j = 0; j < request_count; ++j) {
+            const char *query;
+            size_t len;
+
+            if (!string_field(json_object_array_get_idx(requested, j),
+                              "name", &query) || !*query)
+                goto done;
+
+            len = strlen(query);
+            if (query[len - 1] == '.') {
+                /* An object query can expand to multiple child parameters. */
+                if (strncmp(name, query, len) != 0 || name[len] == '\0')
+                    continue;
+            } else if (strcmp(name, query) != 0) {
+                continue;
+            }
+
+            covered[j] = 1;
+            matched = 1;
+        }
+
+        if (!matched)
+            goto done;
+    }
+
+    for (j = 0; j < request_count; ++j) {
+        if (!covered[j])
+            goto done;
+    }
+
+    valid = 1;
+done:
+    json_object_put(seen);
+    return valid;
 }
 
 /* Permanent callback storage: termination is not documented to join callbacks.
@@ -319,27 +456,40 @@ static int dispatch(const char *api, json_object *args, char *out, size_t cap)
     if (json_hal_client_send_and_get_reply_with_timeout(wire, 5, &reply) != RETURN_OK ||
         !reply || !string_field(reply, "action", &action))
         goto failure;
-    if (strcmp(action, expected) != 0) {
-        /* A GET may use a generic result to report an explicit rejection. */
-        if (!is_get ||
-            strcmp(action, "result") != 0 ||
-            json_hal_get_result_status(reply, &success) != RETURN_OK ||
-            success)
-            goto failure;
-        backend_rejected = 1;
-    }
-    if (writing) {
-        /* An unreadable result is a protocol/response failure. */
-        if (json_hal_get_result_status(reply, &success) != RETURN_OK)
-            goto failure;
-        /* Preserve an explicit backend rejection and its reply JSON. */
-        if (!success)
+
+    if (is_get) {
+        enum get_reply_status status = read_get_reply_status(reply);
+
+        if (strcmp(action, expected) != 0) {
+            /* A GET may use a generic result only for explicit rejection. */
+            if (strcmp(action, "result") != 0 || status != GET_STATUS_REJECTED)
+                goto failure;
             backend_rejected = 1;
+        } else if (status == GET_STATUS_REJECTED) {
+            /* Preserve the backend rejection and its reply JSON. */
+            backend_rejected = 1;
+        } else if (status == GET_STATUS_INVALID ||
+                   !valid_get_reply(reply, params)) {
+            rc = error_reply(out, cap, VL_HAL_ERROR,
+                             "invalid getParameters response");
+            goto done;
+        }
+    } else {
+        if (strcmp(action, expected) != 0)
+            goto failure;
+        if (writing) {
+            /* An unreadable setter result is a protocol/response failure. */
+            if (json_hal_get_result_status(reply, &success) != RETURN_OK)
+                goto failure;
+            if (!success)
+                backend_rejected = 1;
+        } else if (json_hal_get_result_status(reply, &success) == RETURN_OK &&
+                   !success) {
+            /* Preserve existing getSchema rejection handling. */
+            backend_rejected = 1;
+        }
     }
-    /* Preserve explicit getter rejection after transport/action validation. */
-    if (!writing && json_hal_get_result_status(reply, &success) == RETURN_OK &&
-        !success)
-        backend_rejected = 1;
+
     if (!backend_rejected && !strcmp(api, "getSchema")) {
         json_object *info;
         const char *path;
