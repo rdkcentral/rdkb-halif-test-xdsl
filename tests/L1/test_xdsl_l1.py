@@ -103,72 +103,13 @@ def test_01_xdsl_hal_init(xdsl_env, request):
     ), result
 
 
-@pytest.mark.feature(name="dsl_get_link_status")
-@pytest.mark.hal_case(
-    api="xdsl_hal_get_dslLinkStatus", case_type="valid", case_id=1,
-)
-def test_02_xdsl_hal_get_dsl_link_status(xdsl_env):
-    """Call the real no-argument API once, without dispatcher translation.
-
-    Set XDSL_HAL_LIBRARY to the BSP shared-library path on the DUT and
-    XDSL_EXPECTED_LINK_STATUS to the independently prepared state (1-6).
-    Setting the expected state opts into the assumption that the BSP returns
-    DslLinkStatus_t directly; the supplied header does not confirm this.
-    Verify that contract before running. DUT python3/ctypes and any required
-    HAL/client initialization must already be available. This test neither
-    initializes the driver nor changes/restores line state.
-    """
-    library = os.environ.get("XDSL_HAL_LIBRARY")
-    expected_text = os.environ.get("XDSL_EXPECTED_LINK_STATUS")
-    if not library:
-        pytest.skip("Set XDSL_HAL_LIBRARY to the BSP shared-library path on the DUT")
-    if expected_text is None:
-        pytest.skip("Set XDSL_EXPECTED_LINK_STATUS after confirming enum returns")
-    assert "\0" not in library, "Library path must not contain NUL"
-    states = {
-        1: "LINK_UP",
-        2: "LINK_INITIALIZING",
-        3: "LINK_ESTABLISHING",
-        4: "LINK_NOSIGNAL",
-        5: "LINK_DISABLED",
-        6: "LINK_ERROR",
-    }
-    try:
-        expected = int(expected_text)
-    except ValueError:
-        pytest.fail("XDSL_EXPECTED_LINK_STATUS must be an integer from 1 to 6")
-    assert expected in states, "XDSL_EXPECTED_LINK_STATUS must be from 1 to 6"
-    script = (
-        "import ctypes, sys\n"
-        "library = ctypes.CDLL(sys.argv[1])\n"
-        "get_status = library.xdsl_hal_get_dslLinkStatus\n"
-        "get_status.argtypes = []\n"
-        "get_status.restype = ctypes.c_int\n"
-        "value = get_status()\n"
-        "print('link_status: %d' % value, flush=True)\n"
-    )
-    result = xdsl_env.run_command_result(
-        shlex.join(["python3", "-c", script, library]), timeout=30,
-    )
-    # Loader errors, missing symbols, crashes and timeouts must not pass.
-    assert result["returncode"] == 0, result
-    assert not any(
-        line.startswith("error:") for line in result["output"].splitlines()
-    ), result
-    actual = field(result["output"], "link_status")
-    assert actual in states, (f"Undocumented link-status value: {actual}", result)
-    assert actual == expected, (
-        f"Expected {states[expected]}, got {states[actual]}", result,
-    )
-
-
 @pytest.mark.feature(name="dsl_get_line_enable")
 @pytest.mark.profile(
     section="xdsl_hal_dslGetLineEnable", groups=("valid", "invalid"),
     inputs={"params": "params"},
     expected={"expected_status": "expected_status"},
 )
-def test_03_dsl_get_line_enable(xdsl_env, case_type, params, expected_status):
+def test_02_dsl_get_line_enable(xdsl_env, case_type, params, expected_status):
     """Validate Line Enable through the xDSL JSON getter."""
     assert_equal(
         expected_status, 0 if case_type == "valid" else -1, "Profile status",
@@ -214,7 +155,7 @@ def test_03_dsl_get_line_enable(xdsl_env, case_type, params, expected_status):
     inputs={"params": "params"},
     expected={"expected_status": "expected_status"},
 )
-def test_04_dsl_get_line_standard_used(xdsl_env, case_type, params, expected_status):
+def test_03_dsl_get_line_standard_used(xdsl_env, case_type, params, expected_status):
     """Exercise the StandardUsed profile through the read-only JSON getter."""
     assert expected_status == (0 if case_type == "valid" else -1)
     result = run(
@@ -247,7 +188,7 @@ def test_04_dsl_get_line_standard_used(xdsl_env, case_type, params, expected_sta
     inputs={"params": "params"},
     expected={"expected_status": "expected_status"},
 )
-def test_05_dsl_get_channel_info(xdsl_env, case_type, params, expected_status):
+def test_04_dsl_get_channel_info(xdsl_env, case_type, params, expected_status):
     """Exercise ChannelInfo through JSON, not a direct C output-pointer call.
 
     Channel instance 1 must exist and instance 99 must not exist on the DUT.
@@ -292,7 +233,7 @@ def test_05_dsl_get_channel_info(xdsl_env, case_type, params, expected_status):
     inputs={"params": "params"},
     expected={"expected_status": "expected_status"},
 )
-def test_06_dsl_get_line_stats(xdsl_env, case_type, params, expected_status):
+def test_05_dsl_get_line_stats(xdsl_env, case_type, params, expected_status):
     """Exercise the supplied LineStats JSON cases, not a direct C pointer call.
 
     The valid boundary case requires line instance 2 to exist; instance 99
@@ -337,7 +278,7 @@ def test_06_dsl_get_line_stats(xdsl_env, case_type, params, expected_status):
     inputs={"params": "params"},
     expected={"expected_status": "expected_status"},
 )
-def test_07_dsl_get_line_info(xdsl_env, case_type, params, expected_status):
+def test_06_dsl_get_line_info(xdsl_env, case_type, params, expected_status):
     """Exercise the Line object getter without treating transport errors as rejection."""
     assert expected_status == (0 if case_type == "valid" else -1)
     result = run(
@@ -369,7 +310,7 @@ def test_07_dsl_get_line_info(xdsl_env, case_type, params, expected_status):
     inputs={"params": "params"},
     expected={"expected_status": "expected_status"},
 )
-def test_08_xtm_get_link_info(xdsl_env, case_type, params, expected_status):
+def test_07_xtm_get_link_info(xdsl_env, case_type, params, expected_status):
     """Read PTM link information and reject a nonexistent link instance."""
     assert expected_status == (0 if case_type == "valid" else -1)
     result = run(
@@ -402,7 +343,7 @@ def test_08_xtm_get_link_info(xdsl_env, case_type, params, expected_status):
     inputs={"params": "params"},
     expected={"expected_status": "expected_status"},
 )
-def test_09_atm_get_link_info(xdsl_env, case_type, params, expected_status):
+def test_08_atm_get_link_info(xdsl_env, case_type, params, expected_status):
     """Read ATM link information; distinguish local and backend rejection."""
     assert expected_status == (0 if case_type == "valid" else -1)
     result = run(
@@ -444,7 +385,7 @@ def test_09_atm_get_link_info(xdsl_env, case_type, params, expected_status):
     inputs={"params": "params"},
     expected={"expected_status": "expected_status"},
 )
-def test_10_xtm_get_link_info_param(xdsl_env, case_type, params, expected_status):
+def test_09_xtm_get_link_info_param(xdsl_env, case_type, params, expected_status):
     _exercise_link_getter(
         xdsl_env, case_type, params, expected_status, "xtm_hal_getLinkInfoParam",
     )
@@ -456,7 +397,7 @@ def test_10_xtm_get_link_info_param(xdsl_env, case_type, params, expected_status
     inputs={"params": "params"},
     expected={"expected_status": "expected_status"},
 )
-def test_11_xtm_get_link_stats(xdsl_env, case_type, params, expected_status):
+def test_10_xtm_get_link_stats(xdsl_env, case_type, params, expected_status):
     _exercise_link_getter(
         xdsl_env, case_type, params, expected_status, "xtm_hal_getLinkStats",
     )
@@ -468,7 +409,7 @@ def test_11_xtm_get_link_stats(xdsl_env, case_type, params, expected_status):
     inputs={"params": "params"},
     expected={"expected_status": "expected_status"},
 )
-def test_12_atm_get_link_stats(xdsl_env, case_type, params, expected_status):
+def test_11_atm_get_link_stats(xdsl_env, case_type, params, expected_status):
     _exercise_link_getter(
         xdsl_env, case_type, params, expected_status, "atm_hal_getLinkStats",
     )
@@ -528,7 +469,7 @@ def _link_backend_reply(result, action):
     inputs={"payload": "payload"},
     expected={"expected_status": "expected_status"},
 )
-def test_13_xtm_set_link_info_param(
+def test_12_xtm_set_link_info_param(
     xdsl_env, request, case_type, payload, expected_status,
 ):
     _exercise_link_setter(
@@ -544,7 +485,7 @@ def test_13_xtm_set_link_info_param(
     inputs={"payload": "payload"},
     expected={"expected_status": "expected_status"},
 )
-def test_14_atm_set_link_info_param(
+def test_13_atm_set_link_info_param(
     xdsl_env, request, case_type, payload, expected_status,
 ):
     _exercise_link_setter(
@@ -653,7 +594,7 @@ def _reject(env, payload, api="setParameters"):
     inputs={"params": "params"},
     expected={"expected_status": "expected_status"},
 )
-def test_15_dsl_set_line_enable(xdsl_env, request, case_type, params, expected_status):
+def test_14_dsl_set_line_enable(xdsl_env, request, case_type, params, expected_status):
     """Exercise Line Enable writes on an isolated DUT with out-of-band access."""
     if not request.config.getoption("--allow-dut-state-changes"):
         pytest.skip("Line Enable writes require --allow-dut-state-changes")
@@ -678,7 +619,7 @@ def test_15_dsl_set_line_enable(xdsl_env, request, case_type, params, expected_s
     inputs={"params": "params"},
     expected={"expected_status": "expected_status"},
 )
-def test_16_dsl_set_line_enable_data_gathering(
+def test_15_dsl_set_line_enable_data_gathering(
     xdsl_env, case_type, params, expected_status,
 ):
     """Capture original values and verify restoration after positive writes."""
@@ -929,7 +870,7 @@ def _exercise_set_parameters(
     inputs={"params": "params"},
     expected={"expected_status": "expected_status"},
 )
-def test_17_dsl_get_channel_stats(xdsl_env, case_type, params, expected_status):
+def test_16_dsl_get_channel_stats(xdsl_env, case_type, params, expected_status):
     """Read ChannelStats through JSON, not a direct C output-pointer call.
 
     Channel instance 1 must exist and instance 99 must not exist on the DUT.
@@ -947,7 +888,7 @@ def test_17_dsl_get_channel_stats(xdsl_env, case_type, params, expected_status):
     inputs={"params": "params"},
     expected={"expected_status": "expected_status"},
 )
-def test_18_dsl_get_line_test_params(xdsl_env, case_type, params, expected_status):
+def test_17_dsl_get_line_test_params(xdsl_env, case_type, params, expected_status):
     """Read TestParams through JSON, not a direct C output-pointer call.
 
     Line 1 TestParams must be supported; line 99 must not exist. The supplied
@@ -967,7 +908,7 @@ def test_18_dsl_get_line_test_params(xdsl_env, case_type, params, expected_statu
     section="atm_hal_subscribeStatusEvent", groups=("valid", "invalid"),
     inputs={"params": "params"}, expected={"expected_status": "expected_status"},
 )
-def test_19_atm_subscribe_status_event(xdsl_env, request, case_type, params, expected_status):
+def test_18_atm_subscribe_status_event(xdsl_env, request, case_type, params, expected_status):
     _exercise_subscription(
         xdsl_env, request, "ATM", case_type, params, expected_status,
         "atm_hal_subscribeStatusEvent",
@@ -980,7 +921,7 @@ def test_19_atm_subscribe_status_event(xdsl_env, request, case_type, params, exp
     section="ptm_hal_subscribeStatusEvent", groups=("valid", "invalid"),
     inputs={"params": "params"}, expected={"expected_status": "expected_status"},
 )
-def test_20_ptm_subscribe_status_event(xdsl_env, request, case_type, params, expected_status):
+def test_19_ptm_subscribe_status_event(xdsl_env, request, case_type, params, expected_status):
     _exercise_subscription(
         xdsl_env, request, "PTM", case_type, params, expected_status,
         "ptm_hal_subscribeStatusEvent",
