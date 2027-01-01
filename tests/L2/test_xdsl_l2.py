@@ -258,7 +258,7 @@ def _enable_round_trip(
     inputs={"params": "params"},
     expected={"expected_status": "expected_status"},
 )
-def test_dsl_line_enable_round_trip(
+def test_01_dsl_line_enable_round_trip(
     raft_env, request, case_type, params, expected_status,
 ):
     _enable_round_trip(
@@ -281,7 +281,7 @@ def _link_payload_params(payload):
     inputs={"payload": "payload"},
     expected={"expected_status": "expected_status"},
 )
-def test_ptm_link_enable_round_trip(
+def test_02_ptm_link_enable_round_trip(
     raft_env, request, case_type, payload, expected_status,
 ):
     _enable_round_trip(
@@ -297,7 +297,7 @@ def test_ptm_link_enable_round_trip(
     inputs={"payload": "payload"},
     expected={"expected_status": "expected_status"},
 )
-def test_atm_link_enable_round_trip(
+def test_03_atm_link_enable_round_trip(
     raft_env, request, case_type, payload, expected_status,
 ):
     _enable_round_trip(
